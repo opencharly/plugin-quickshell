@@ -35,18 +35,14 @@
 	// XDG_RUNTIME_DIR", which is what a step running over SSH needs: qs matches
 	// instances by display and an SSH session has none.
 	wayland_display?: string @go(WaylandDisplay)
-	// runtime_dir — the XDG_RUNTIME_DIR the SHELL registered under, when that differs
-	// from the one a check step inherits. Empty means "use the step's own".
+	// runtime_dir — the XDG_RUNTIME_DIR the shell registered under, when it differs
+	// from the one the check step inherits. Empty means "use the step's own".
 	//
-	// qs finds instances through $XDG_RUNTIME_DIR, so the two have to agree. They do
-	// not in every venue: a nested-compositor pod runs the compositor and its shell
-	// under a dedicated runtime dir (omarchy-cstream uses /tmp/cstream-rt) while an
-	// exec into that container inherits a different one. Measured there: with the
-	// step's own dir, `qs list --all` reports "No running instances" and every call
-	// fails; with the shell's, the same call answers "ok".
+	// qs locates instances through $XDG_RUNTIME_DIR, so this value must equal the
+	// directory the shell registered under; a nested compositor and an exec into its
+	// container can inherit different directories.
 	//
-	// It pairs with wayland_display, and both are usually needed together — qs filters
-	// instances by DISPLAY as well as by runtime dir, so getting one right and the
-	// other wrong still fails, with a different message each way.
+	// It pairs with wayland_display: qs filters instances by DISPLAY as well as by
+	// runtime dir, so both must match.
 	runtime_dir?: string @go(RuntimeDir)
 }
