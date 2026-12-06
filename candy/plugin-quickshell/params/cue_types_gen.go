@@ -44,5 +44,15 @@ type QuickshellInput struct {
 	// XDG_RUNTIME_DIR", which is what a step running over SSH needs: qs matches
 	// instances by display and an SSH session has none.
 	WaylandDisplay string `yaml:"wayland_display,omitempty" json:"wayland_display,omitempty"`
-	RuntimeDir     string `yaml:"runtime_dir,omitempty" json:"runtime_dir,omitempty"`
+
+	// runtime_dir — the XDG_RUNTIME_DIR the shell registered under, when it differs
+	// from the one the check step inherits. Empty means "use the step's own".
+	//
+	// qs locates instances through $XDG_RUNTIME_DIR, so this value must equal the
+	// directory the shell registered under; a nested compositor and an exec into its
+	// container can inherit different directories.
+	//
+	// It pairs with wayland_display: qs filters instances by DISPLAY as well as by
+	// runtime dir, so both must match.
+	RuntimeDir string `yaml:"runtime_dir,omitempty" json:"runtime_dir,omitempty"`
 }
