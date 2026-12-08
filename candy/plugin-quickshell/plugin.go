@@ -33,7 +33,7 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // self-contained CUE schema. Primary names the field a SCALAR shorthand lands in, so
 // `quickshell: ping` desugars to `quickshell: {method: ping}`.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.243.1500", providedCapabilities(), schemaFS)
+	return sdk.NewMeta(providedCapabilities(), schemaFS)
 }
 
 // providedCapabilities is the SINGLE source for what this plugin advertises, so the
